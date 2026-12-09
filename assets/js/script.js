@@ -3,10 +3,10 @@ const projects = {
     kicker: '01 / Full-stack progressive web app',
     title: 'Pinkish Flower Shop',
     sections: [
-      ['Problem', 'Pinkish combines flower shopping with bouquet customization. Customers can build a bouquet in Craft Studio, create a Money Bouquet, and ask for support in the same application.'],
-      ['Architecture', 'React and TypeScript power the interface, Vite handles the build, and Firebase supports live application data. The site is built as a progressive web app.'],
-      ['Key Technical Challenges', 'Craft Studio and the Money Bouquet builder each require their own customization flow. The application also integrates AI support alongside the shopping experience.'],
-      ['Outcome', 'The application is available at pinkish.app. Its two builders and support integration can be explored in the live site.']
+      ['Problem & Context', 'Pinkish combines flower shopping with bouquet customization. Customers can build a bouquet in Craft Studio, create a Money Bouquet, and ask for support in the same application.'],
+      ['System Architecture & Stack', 'React and TypeScript power the interface, Vite handles the build, and Firebase supports live application data. The site is built as a progressive web app.'],
+      ['Key Engineering Challenges', 'Craft Studio and the Money Bouquet builder each require their own customization flow. The application also integrates AI support alongside the shopping experience.'],
+      ['Outcome & Links', 'The application is available at pinkish.app. Its two builders and support integration can be explored in the live site.']
     ],
     links: [{ label: 'Visit pinkish.app ↗', href: 'https://pinkish.app' }, { label: 'GitHub profile ↗', href: 'https://github.com/iSkaDoodle' }]
   },
@@ -14,10 +14,10 @@ const projects = {
     kicker: '02 / Desktop automation',
     title: 'Link Start Macro / Mobile Portfolio Connector',
     sections: [
-      ['Problem', 'Desktop automation must respond to what is on screen rather than assume every action happens at a fixed time and position. Link Start Macro connects screen observations to repeatable actions.'],
-      ['Architecture', 'Python coordinates a deterministic finite-state machine. Computer vision scans regions of interest, OCR reads on-screen content, and a calibrated coordinate pipeline maps detections to actions.'],
-      ['Key Technical Challenges', 'The state machine defines when an action can run. ROI scanning limits visual inspection to the relevant area, while calibration handles the relationship between detected and clickable coordinates.'],
-      ['Outcome', 'The project combines visual detection, text recognition, and state control in one desktop automation engine. A public project repository was not supplied, so the GitHub link opens Daniel’s profile.']
+      ['Problem & Context', 'Desktop automation must respond to what is on screen rather than assume every action happens at a fixed time and position. Link Start Macro connects screen observations to repeatable actions.'],
+      ['System Architecture & Stack', 'Python coordinates a deterministic finite-state machine. Computer vision scans regions of interest, OCR reads on-screen content, and a calibrated coordinate pipeline maps detections to actions.'],
+      ['Key Engineering Challenges', 'The state machine defines when an action can run. ROI scanning limits visual inspection to the relevant area, while calibration handles the relationship between detected and clickable coordinates.'],
+      ['Outcome & Links', 'The project combines visual detection, text recognition, and state control in one desktop automation engine. A public project repository was not supplied, so the GitHub link opens Daniel’s profile.']
     ],
     links: [{ label: 'GitHub profile ↗', href: 'https://github.com/iSkaDoodle' }]
   },
@@ -25,10 +25,10 @@ const projects = {
     kicker: '03 / Interactive motion portfolio',
     title: 'Project P',
     sections: [
-      ['Problem', 'A portfolio can show motion work directly, through interaction, instead of describing it only with static images.'],
-      ['Architecture', 'Project P uses vanilla HTML5 and Tailwind CSS for the page, Canvas for particle systems, custom CSS clip-path geometry for shapes, and Web Audio for synchronized sound effects.'],
-      ['Key Technical Challenges', 'The interaction coordinates Canvas particles, clipped CSS shapes, and audio cues so movement and sound respond together.'],
-      ['Outcome', 'An interactive motion portfolio that demonstrates these techniques in one experience. A public demo or repository URL was not supplied.']
+      ['Problem & Context', 'A portfolio can show motion work directly, through interaction, instead of describing it only with static images.'],
+      ['System Architecture & Stack', 'Project P uses vanilla HTML5 and Tailwind CSS for the page, Canvas for particle systems, custom CSS clip-path geometry for shapes, and Web Audio for synchronized sound effects.'],
+      ['Key Engineering Challenges', 'The interaction coordinates Canvas particles, clipped CSS shapes, and audio cues so movement and sound respond together.'],
+      ['Outcome & Links', 'An interactive motion portfolio that demonstrates these techniques in one experience. A public demo or repository URL was not supplied.']
     ],
     links: []
   }
