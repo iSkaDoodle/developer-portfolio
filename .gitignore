@@ -64,8 +64,19 @@ node_modules/
 
 # dotenv environment variables file
 .env
-.env.local
+.env.*
+!.env.example
 
 # dataconnect generated files
 .dataconnect
+# Local machine and editor files
 Thumbs.db
+.DS_Store
+.obsidian/
+
+# Local agent tools and review reports
+AGENTS.md
+.antislop/
+antislop/
+anti-slop/
+anti-slop-4.1.0/

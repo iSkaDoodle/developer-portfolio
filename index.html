@@ -1,238 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" href="assets/image/favico.ico" type="image/x-icon">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <script src="https://kit.fontawesome.com/b516ac2ac2.js" crossorigin="anonymous"></script>
-    <script type="module" src="assets/js/firebase.js"></script>
-    <script src="assets/js/script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="Daniel John Basilan is a backend and full-stack developer building web applications and automation systems with TypeScript, Python, SQL, and cloud services.">
+  <title>Daniel John Basilan | Backend & Full-Stack Developer</title>
+  <link rel="icon" href="assets/image/favico.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
 </head>
 <body>
-
-    <header class="header">
-        <a href="#intro" class="logo"><span>Daniel.</span></a>
-        <h5>basilandj@gmail.com</h5>
-        <ul class="nav-links">
-            <li><a href="#project"><i class="fa-solid fa-briefcase"></i><span>Project</span></a></li>
-            <li><a href="#education"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></a></li>
-            <li><a href="#about"><i class="fa-solid fa-user"></i><span>About</span></a></li>
-            <li><a href="#contact"><i class="fa-solid fa-phone"></i><span>Contact</span></a></li>
-        </ul>
-    </header>
-
-    <section id="intro">
-        <div class="intro-container">
-            <img src="assets/image/me.webp" alt="profile">
-            <div class="intro-info">
-                <div class="info-text">
-                    <h3>Hello! I'm</h3>
-                    <h1>Daniel John</h1>
-                    <span>Under Graduate Aspiring Web Developer turning designs into code.</span>
-                    <span>Also join our minecraft java server: CunagBatangAmaS4.aternos.me</span>
-                </div>
-                <div class="skill-group">
-                    <ul class="skills">
-                        <li><h6>HTML5</h6></li>
-                        <li><h6>CSS</h6></li>
-                        <li><h6>NOSQL</h6></li>
-                        <li><h6>MYSQL</h6></li>
-                        <li><h6>APP DEV</h6></li>
-                        <li><h6>SAP</h6></li>
-                    </ul>
-                </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <a class="logo" href="#intro" aria-label="Daniel John Basilan, home">Daniel<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+    <nav id="primary-nav" aria-label="Main navigation"><ul class="nav-links">
+      <li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li><li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </header>
+  <main id="main">
+    <section id="intro" class="hero section-shell" aria-labelledby="hero-title">
+      <div class="intro-container">
+        <div class="hero-main">
+          <img class="portrait" src="assets/image/me.webp" width="300" height="300" alt="Portrait of Daniel John Basilan" fetchpriority="high">
+          <div class="intro-info">
+            <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Available for IT OJT / Internship <span aria-hidden="true">•</span> Jan 2027 (400 hrs)</p>
+            <p class="eyebrow">Hello, I'm <span>@iSkaDoodle</span></p>
+            <h1 id="hero-title">Daniel John <span>Basilan</span></h1>
+            <p class="hero-role">Backend &amp; Full-Stack Developer <span aria-hidden="true">/</span> BSIT Student (Expected May 2027)</p>
+            <p class="hero-pitch">I build web applications and automation tools with TypeScript, Python, SQL, Node.js, and Cloudflare Workers. My recent work pairs React interfaces with Firebase data and uses computer vision to drive repeatable desktop workflows.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projects">View Projects</a>
+              <a class="button button-secondary" href="./Daniel John CV.pdf" download>Download CV</a>
+              <a class="button button-secondary" href="https://github.com/iSkaDoodle" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="button button-secondary" href="https://www.linkedin.com/in/daniel-john-basilan-989a0b416/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
+          </div>
         </div>
+        <aside class="profile-card" aria-label="Developer profile">
+          <div class="profile-header"><span class="profile-mark" aria-hidden="true"></span><span>developer-profile.json</span><span class="profile-header-right">read only</span></div>
+          <div class="profile-body"><span class="profile-brace" aria-hidden="true">{</span>
+            <dl>
+              <div class="profile-row"><dt>location</dt><dd>"Batangas / Metro Manila (Hybrid/Remote)"</dd></div>
+              <div class="profile-row"><dt>focus</dt><dd>["Backend APIs", "Full-Stack Web", "Automation"]</dd></div>
+              <div class="profile-row"><dt>stack</dt><dd>["TypeScript", "Python", "SQL", "Cloudflare Workers"]</dd></div>
+            </dl>
+            <span class="profile-brace" aria-hidden="true">}</span>
+          </div>
+        </aside>
+      </div>
     </section>
-
-    <section id="project">
-        <h1 class="section-title">Projects</h1>
-        <div class="project-grid">
-            <a href="https://iskadoodle.github.io/vsilan/" class="project-card" target="_blank">
-                <div class="project-img">
-                    <img src="https://raw.githubusercontent.com/iSkaDoodle/vsilan/refs/heads/main/icon.png" alt="Project">
-                </div>
-                <div class="project-info">
-                    <h3>E-Commerce Website</h3>
-                    <p>Basic Order Management Front-End.</p>
-                    <div class="project-tags">
-                        <span>HTML5</span>
-                        <span>CSS</span>
-                    </div>
-                </div>
-            </a>
-            <a href="https://iskadoodle.github.io/SONLIGHT/" class="project-card" target="_blank">
-                <div class="project-img">
-                    <img src="https://github.com/iSkaDoodle/SONLIGHT/raw/main/githubthumbnail.png" alt="Project">
-                </div>
-                <div class="project-info">
-                    <h3>E-Commerce Platform</h3>
-                    <p>Booking Platform designed to digitize traditional methods.</p>
-                    <div class="project-tags">
-                        <span>HTML5</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                </div>
-            </a>
-            <div class="project-card">
-                <div class="project-img">
-                    <img src="assets/image/place-holder.webp" alt="Project">
-                </div>
-                <div class="project-info">
-                    <h3>Portfolio Website</h3>
-                    <p>Personal portfolio site showcasing modern UI/UX principles.</p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JS</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="projects" class="section-shell" aria-labelledby="projects-title">
+      <div class="section-heading"><p class="eyebrow">Selected work</p><h2 id="projects-title" class="section-title">Featured Engineering Projects</h2></div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-art pinkish-art" aria-label="Pinkish Flower Shop site preview"><div class="browser-frame"><div class="browser-bar" aria-hidden="true"><span class="browser-dots">● ● ●</span><span>pinkish.app</span></div><div class="browser-viewport"><div class="preview-fallback" aria-hidden="true"><strong>Pinkish<span>.</span></strong><small>Craft Studio / Money Bouquet</small></div><img src="./assets/pinkish-preview.png" width="720" height="450" loading="lazy" alt="Screenshot of the Pinkish Flower Shop homepage"></div></div></div>
+          <div class="project-info"><p class="project-type">Full-stack progressive web app</p><h3>Pinkish Flower Shop</h3>
+            <p>A flower shopping experience with live bouquet customization and AI-assisted support.</p>
+            <ul class="project-tags" aria-label="Technology stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>Firebase</li></ul>
+            <div class="card-actions"><button class="text-button" type="button" data-project="pinkish" aria-haspopup="dialog">Read case study</button><a href="https://pinkish.app" target="_blank" rel="noopener noreferrer">Visit pinkish.app ↗</a></div>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-art macro-art"><span class="art-label">02 / AUTOMATION SYSTEM</span><div class="system-flow" role="group" aria-label="Automation pipeline"><div class="flow-pair"><button type="button" data-flow="roi" aria-pressed="true">Screen ROI</button><b aria-hidden="true">→</b><button type="button" data-flow="vision" aria-pressed="false">Vision + OCR</button></div><span class="flow-turn" aria-hidden="true">↳</span><div class="flow-pair"><button type="button" data-flow="state" aria-pressed="false">State machine</button><b aria-hidden="true">→</b><button type="button" data-flow="action" aria-pressed="false">Calibrated action</button></div></div><p class="flow-detail" id="flow-detail" aria-live="polite">Scan a defined screen region.</p><span class="art-bottom">Python / Computer vision / OCR</span></div>
+          <div class="project-info"><p class="project-type">Desktop automation and systems bridging</p><h3>Link Start Macro <span class="title-alt">/ Mobile Portfolio Connector</span></h3>
+            <p>A deterministic automation engine that interprets screen regions and drives repeatable desktop actions.</p>
+            <ul class="project-tags" aria-label="Technology stack"><li>Python</li><li>Finite-state machine</li><li>Computer vision</li><li>OCR</li></ul>
+            <div class="card-actions"><button class="text-button" type="button" data-project="macro" aria-haspopup="dialog">Read case study</button><a href="https://github.com/iSkaDoodle" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-art motion-art" aria-hidden="true"><span class="art-label">03 / INTERACTIVE PORTFOLIO</span><div class="motion-preview"><div class="motion-shape"></div><div class="motion-wordmark"><span>PROJECT</span><strong>P<span>.</span></strong></div></div><span class="art-bottom">Canvas particles / clip-path / Web Audio</span></div>
+          <div class="project-info"><p class="project-type">Interactive motion portfolio</p><h3>Project P</h3>
+            <p>A portfolio built around Canvas particles, clipped geometry, and sound synchronized with motion.</p>
+            <ul class="project-tags" aria-label="Technology stack"><li>HTML5</li><li>Tailwind CSS</li><li>Canvas</li><li>Web Audio</li></ul>
+            <div class="card-actions"><button class="text-button" type="button" data-project="projectp" aria-haspopup="dialog">Read case study</button></div>
+          </div>
+        </article>
+      </div>
     </section>
-
-    <section id="education">
-        <h1 class="section-title">Education</h1>
-        <div class="education-container">
-            <div class="edu-card">
-                <div class="edu-year">2023 - Present</div>
-                <h3>Systems Technology Institute College Batangas</h3>
-                <p>Bachelor of Science in Information Technology</p>
-                <span class="edu-desc">Hackathon - Participant</span>
-            </div>
-            <div class="edu-card">
-                <div class="edu-year">2019 - 2021</div>
-                <h3>Anselmo A. Sandoval Memorial National High School</h3>
-                <p>Technical-Vocational-Livelihood - Information Technology</p>
-                <span class="edu-desc">with High Honors</span>
-            </div>
-        </div>
-        <div class="education-container">
-            <div class="edu-card">
-                <div class="edu-year">2010 - 2016</div>
-                <h3>Lady Fatima Montessori School</h3>
-                <p>Elementary</p>
-                <span class="edu-desc">Graduate</span>
-            </div>
-        </div>
+    <section id="skills" class="section-shell" aria-labelledby="skills-title">
+      <div class="section-heading"><p class="eyebrow">What I work with</p><h2 id="skills-title" class="section-title">Technical Skills</h2></div>
+      <div class="skills-grid">
+        <article class="info-card"><div class="skill-heading"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m11 8-7 8 7 8M21 8l7 8-7 8M18 5l-4 22"/></svg><h3>Languages</h3></div><ul class="chip-list"><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>SQL</li></ul></article>
+        <article class="info-card"><div class="skill-heading"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="9" rx="2"/><rect x="5" y="18" width="22" height="9" rx="2"/><path d="M9 9.5h3M9 22.5h3M22 9.5h1M22 22.5h1"/></svg><h3>Backend &amp; Cloud</h3></div><ul class="chip-list"><li>Node.js</li><li>Cloudflare Workers</li><li>Firebase</li><li>AWS</li><li>RESTful APIs</li></ul></article>
+        <article class="info-card"><div class="skill-heading"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v17c0 2.2 4.9 4 11 4s11-1.8 11-4V7M5 16c0 2.2 4.9 4 11 4s11-1.8 11-4"/></svg><h3>Databases &amp; Frontend</h3></div><ul class="chip-list"><li>MySQL</li><li>React</li><li>React Native</li><li>HTML5</li><li>Tailwind CSS</li><li>Git</li></ul></article>
+      </div>
     </section>
-
-    <section id="about">
-        <div class="about-container">
-            <div class="about-text">
-                <h1 class="section-title">About Me</h1>
-                <p>I am a passionate <span>Information Technology student</span> with a deep interest in building user-centric websites. I love turning complex problems into beautiful digital solutions.</p>
-                <p>I stay curious in this fast-paced industry by refining my skills in back-end logic and exploring new UI trends.</p>
-                <div class="about-stats">
-                    <div class="stat-item">
-                        <h2 style="color: var(--text-hover);">3</h2>
-                        <p>Projects Finished</p>
-                    </div>
-                    <div class="stat-item">
-                        <h2 style="color: var(--text-hover);">3rd</h2>
-                        <p>Year Student</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="education" class="section-shell" aria-labelledby="education-title">
+      <div class="section-heading"><p class="eyebrow">Background</p><h2 id="education-title" class="section-title">Education &amp; Credentials</h2></div>
+      <div class="background-grid">
+        <article class="background-card"><p class="background-label">Education</p><h3>STI College Batangas</h3><p>Bachelor of Science in Information Technology</p><p class="background-date">2022 – Expected May 2027</p></article>
+        <article class="background-card" id="credentials"><p class="background-label">Certifications &amp; Training</p><div class="credential-entry"><h3>TESDA NC II</h3><p>National Certificate II</p></div><div class="credential-entry"><h3>SAP S/4HANA</h3><p>SD / MM / PP / FI / CO</p></div></article>
+      </div>
     </section>
-
-    <section id="contact">
-        <div class="contact-content">
-            <div class="screen">
-                <div class="screen-header">
-                    <div class="screen-header-left">
-                        <div class="screen-header-button close"></div>
-                        <div class="screen-header-button maximize"></div>
-                        <div class="screen-header-button minimize"></div>
-                    </div>
-                    <div class="screen-header-right">
-                        <div class="screen-header-ellipsis"></div>
-                        <div class="screen-header-ellipsis"></div>
-                        <div class="screen-header-ellipsis"></div>
-                    </div>
-                </div>
-                <div class="screen-body">
-                    <div class="screen-body-item left">
-                        <div class="app-title-header">
-                            <h5>Got project in mind?</h5>
-                        </div>
-                        <div class="app-title">
-                            <span>CONTACT</span>
-                            <span>US</span>
-                        </div>
-                        <div class="app-contact">
-                            <i class="fa-solid fa-phone"></i> +63 969 568 6439
-                        </div>
-                        <div class="app-contact">
-                            <i class="fa-solid fa-location-dot"></i> SANTA RITA, KARSADA, BATANGAS CITY
-                        </div>
-                    </div>
-                    <div class="screen-body-item">
-                        <div class="app-form">
-                            <div class="app-form-group">
-                                <input id="name" type="text" class="app-form-control" placeholder="NAME">
-                            </div>
-                            <div class="app-form-group">
-                                <input id="email" type="email" class="app-form-control" placeholder="EMAIL">
-                            </div>
-                            <div class="app-form-group phone-group">
-                                <select id="countryCode" class="country-code">
-                                    <option value="+63" selected>PH +63</option>
-                                    <option value="+1">US +1</option>
-                                    <option value="+44">GB +44</option>
-                                    <option value="+81">JP +81</option>
-                                    <option value="+82">KR +82</option>
-                                    <option value="+86">CN +86</option>
-                                    <option value="+91">IN +91</option>
-                                    <option value="+61">AU +61</option>
-                                    <option value="+65">SG +65</option>
-                                    <option value="+971">AE +971</option>
-                                </select>
-                                <input id="contactNo" type="tel" class="app-form-control phone-input" placeholder="CONTACT NO.">
-                            </div>
-                                <div class="app-form-group">
-                                    <textarea id="message" class="app-form-control" placeholder="TELL ME ABOUT IT..."></textarea>
-                                </div>
-                            <div class="app-form-group buttons">
-                                <button class="app-form-button-cancel" id="cancelBtn">CANCEL</button>
-                                <button class="app-form-button" id="sendBtn">SEND</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="credits">
-                inspired by
-                <a class="credits-link" href="https://dribbble.com/shots/2666271-Contact" target="_blank">
-                    <svg class="dribbble" viewBox="0 0 200 200">
-                        <g stroke="#ffffff" fill="none">
-                            <circle cx="100" cy="100" r="90" stroke-width="20"></circle>
-                            <path d="M62.737004,13.7923523 C105.08055,51.0454853 135.018754,126.906957 141.768278,182.963345" stroke-width="20"></path>
-                            <path d="M10.3787186,87.7261455 C41.7092324,90.9577894 125.850356,86.5317271 163.474536,38.7920951" stroke-width="20"></path>
-                            <path d="M41.3611549,163.928627 C62.9207607,117.659048 137.020642,86.7137169 189.041451,107.858103" stroke-width="20"></path>
-                        </g>
-                    </svg>
-                    Gururaj
-                </a>
-            </div>
-            <div class="socials">
-                <h2>Socials</h2>
-                <div class="social-icons">
-                    <a href="https://www.facebook.com/deprivediska" class="icon" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/deprivediska/" class="icon" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://github.com/iSkaDoodle" class="icon" target="_blank"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/daniel-john-basilan-989a0b416/" class="icon" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                </div>
-            </div>
-        </div>
+    <section id="contact" class="section-shell" aria-labelledby="contact-title">
+      <div class="contact-content"><div class="screen">
+        <div class="screen-header" aria-hidden="true"><i class="dot close"></i><i class="dot maximize"></i><i class="dot minimize"></i><span>contact.exe</span><span class="ellipsis">•••</span></div>
+        <div class="screen-body"><div><p class="eyebrow">Contact</p><h2 id="contact-title" class="section-title">Contact Daniel<span>.</span></h2><p>For backend or full-stack roles, project questions, or collaboration, email me directly.</p></div>
+          <div class="contact-links"><a href="mailto:basilandj@gmail.com">basilandj@gmail.com</a><button type="button" id="copy-email">Copy email</button><a href="https://github.com/iSkaDoodle" target="_blank" rel="noopener noreferrer">github.com/iSkaDoodle ↗</a><a href="https://www.linkedin.com/in/daniel-john-basilan-989a0b416/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="./Daniel John CV.pdf" download>Download CV</a></div>
+        </div></div><footer><span>© <span id="year">2026</span> Daniel John Basilan</span><a href="#intro">Back to top ↑</a></footer></div>
     </section>
-
+  </main>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><p class="eyebrow" id="dialog-kicker"></p><button class="dialog-close" type="button" aria-label="Close project details">×</button></div><div class="dialog-content"><h2 id="dialog-title"></h2><div id="dialog-sections"></div><div id="dialog-links" class="dialog-links"></div></div></dialog>
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
