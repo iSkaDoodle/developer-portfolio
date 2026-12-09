@@ -30,7 +30,7 @@
         <div class="hero-main">
           <img class="portrait" src="assets/image/me.webp" width="300" height="300" alt="Portrait of Daniel John Basilan" fetchpriority="high">
           <div class="intro-info">
-            <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Available for IT OJT / Internship <span aria-hidden="true">•</span> Jan 2027 (400 hrs)</p>
+            <p class="availability">Available for IT OJT / Internship <span aria-hidden="true">•</span> Jan 2027 (486 hrs)</p>
             <p class="eyebrow">Hello, I'm <span>@iSkaDoodle</span></p>
             <h1 id="hero-title">Daniel John <span>Basilan</span></h1>
             <p class="hero-role">Backend &amp; Full-Stack Developer <span aria-hidden="true">/</span> BSIT Student (Expected May 2027)</p>
@@ -114,11 +114,23 @@
       </div>
     </section>
     <section id="contact" class="section-shell" aria-labelledby="contact-title">
-      <div class="contact-content"><div class="screen">
-        <div class="screen-header" aria-hidden="true"><i class="dot close"></i><i class="dot maximize"></i><i class="dot minimize"></i><span>contact.exe</span><span class="ellipsis">•••</span></div>
-        <div class="screen-body"><div><p class="eyebrow">Contact</p><h2 id="contact-title" class="section-title">Contact Daniel<span>.</span></h2><p>For backend or full-stack roles, project questions, or collaboration, email me directly.</p></div>
-          <div class="contact-links"><a href="mailto:basilandj@gmail.com">basilandj@gmail.com</a><button type="button" id="copy-email">Copy email</button><a href="https://github.com/iSkaDoodle" target="_blank" rel="noopener noreferrer">github.com/iSkaDoodle ↗</a><a href="https://www.linkedin.com/in/daniel-john-basilan-989a0b416/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="./Daniel John CV.pdf" download>Download CV</a></div>
-        </div></div><footer><span>© <span id="year">2026</span> Daniel John Basilan</span><a href="#intro">Back to top ↑</a></footer></div>
+      <div class="contact-layout">
+        <div class="contact-intro"><p class="eyebrow">Contact</p><h2 id="contact-title" class="section-title">Contact Daniel<span>.</span></h2><p>Tell me what you need, then leave an email or LinkedIn profile. You can also use the direct links below.</p></div>
+        <div class="contact-column">
+          <div class="contact-flow" id="contact-flow" hidden>
+            <div class="flow-top"><div><p class="flow-kicker">CONTACT / 01</p><div class="flow-progress"><span id="flow-progress-label">Step 1 of 3</span><span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div><button type="button" class="flow-reset" id="flow-reset" hidden>Reset</button></div>
+            <div class="flow-confirmations" id="flow-confirmations" aria-live="polite" hidden></div>
+            <div class="flow-panel" id="flow-step-1"><h3>What brings you here today?</h3><div class="intent-options" role="group" aria-label="Reason for contacting Daniel"><button type="button" data-intent="ojt">IT OJT / Internship <small>Jan 2027 • 486 hrs</small></button><button type="button" data-intent="collaboration">Backend / Full-Stack Collaboration</button><button type="button" data-intent="general">Technical Question / General Inquiry</button></div></div>
+            <form class="flow-panel" id="flow-step-2" novalidate hidden><p class="flow-context" id="flow-context" hidden></p><label for="flow-contact" id="flow-contact-label">Where should I reply to you?</label><input id="flow-contact" name="contact" type="text" placeholder="Work email or LinkedIn URL" autocomplete="email" maxlength="320" required aria-describedby="flow-context flow-contact-hint flow-contact-error"><p class="flow-hint" id="flow-contact-hint">Use an email address or a LinkedIn profile URL.</p><p class="flow-error" id="flow-contact-error" role="alert" hidden></p><div class="flow-actions"><button type="button" class="flow-back" id="flow-back-2">Back</button><button type="submit" class="flow-primary">Continue <span aria-hidden="true">→</span></button></div></form>
+            <form class="flow-panel" id="flow-step-3" hidden><h3>Anything else I should know?</h3><label for="flow-note">Add a quick note, role title, or company name <span>(optional)</span></label><input id="flow-note" name="note" type="text" maxlength="180" placeholder="A short note is enough"><div class="flow-actions"><button type="button" class="flow-back" id="flow-back-3">Back</button><button type="submit" class="flow-primary" id="flow-send">Send &amp; Unlock Direct Links</button></div><p class="flow-status" id="flow-status" role="status" aria-live="polite" hidden></p></form>
+            <div class="flow-panel flow-complete" id="flow-complete" hidden><span class="flow-complete-mark" aria-hidden="true">✓</span><h3 id="flow-complete-title" tabindex="-1">Sent — Response on the way</h3><p id="flow-complete-copy"></p><a id="flow-draft-link" class="flow-draft-link" href="mailto:basilandj@gmail.com" hidden>Open email draft again ↗</a><div class="flow-unlocked"><a href="./Daniel John CV.pdf" download>Download CV</a><button type="button" data-copy-email hidden>Copy Email</button><a href="https://github.com/iSkaDoodle" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/daniel-john-basilan-989a0b416/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
+            <p class="flow-privacy">Progress stays in this browser until you reset it. Your message is sent only at the last step.</p>
+          </div>
+          <noscript><p class="flow-noscript">The guided contact flow needs JavaScript. Use the direct links below.</p></noscript>
+          <div class="contact-direct"><span>Prefer direct contact?</span><div class="contact-direct-actions"><a href="mailto:basilandj@gmail.com">Email Daniel</a><button type="button" data-copy-email hidden>Copy Email</button><a href="https://github.com/iSkaDoodle" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/daniel-john-basilan-989a0b416/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
+        </div>
+      </div>
+      <footer><span>© <span id="year">2026</span> Daniel John Basilan</span><a href="#intro">Back to top ↑</a></footer>
     </section>
   </main>
   <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><p class="eyebrow" id="dialog-kicker"></p><button class="dialog-close" type="button" aria-label="Close project details">×</button></div><div class="dialog-content"><h2 id="dialog-title"></h2><div id="dialog-sections"></div><div id="dialog-links" class="dialog-links"></div></div></dialog>

@@ -133,7 +133,6 @@ dialog.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => opener?.focus());
 
-const copyButton = document.getElementById('copy-email');
 const copyToast = document.getElementById('copy-toast');
 let toastTimer;
 function showToast(message) {
@@ -142,7 +141,7 @@ function showToast(message) {
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => { copyToast.hidden = true; }, 3000);
 }
-copyButton.addEventListener('click', async () => {
+async function copyEmail() {
   let copied = false;
   try {
     await navigator.clipboard.writeText('basilandj@gmail.com');
@@ -158,7 +157,231 @@ copyButton.addEventListener('click', async () => {
     try { copied = document.execCommand('copy'); } catch {}
     helper.remove();
   }
-  showToast(copied ? 'Copied!' : 'Copy unavailable. Use the email link above.');
+  showToast(copied ? 'Copied!' : 'Copy unavailable. Use the email link.');
+}
+document.querySelectorAll('[data-copy-email]').forEach(button => {
+  button.hidden = false;
+  button.addEventListener('click', copyEmail);
 });
+
+// Add a Formspree, Web3Forms, or Worker HTTPS URL here. Web3Forms also needs its access key.
+const FORM_ENDPOINT = '';
+const FORM_ACCESS_KEY = '';
+const CONTACT_STORAGE_KEY = 'djb-contact-flow-v1';
+const contactIntents = {
+  ojt: {
+    label: 'IT OJT / Internship',
+    badge: '✓ IT OJT / INTERNSHIP',
+    context: 'Available Jan 2027 • 486 required hours • Batangas / Hybrid / Remote',
+    question: 'Where should I send my CV & OJT availability details?'
+  },
+  collaboration: {
+    label: 'Backend / Full-Stack Collaboration',
+    badge: '✓ BACKEND / FULL-STACK COLLABORATION',
+    context: 'Stack: TypeScript, Python, Node.js, Cloudflare Workers, SQL, React',
+    question: "What's the best email to discuss your project?"
+  },
+  general: {
+    label: 'Technical Question / General Inquiry',
+    badge: '✓ TECHNICAL QUESTION / GENERAL INQUIRY',
+    context: '',
+    question: 'Where should I reply to you?'
+  }
+};
+
+const contactFlow = document.getElementById('contact-flow');
+const flowPanels = [1, 2, 3].map(step => document.getElementById(`flow-step-${step}`));
+const completePanel = document.getElementById('flow-complete');
+const contactInput = document.getElementById('flow-contact');
+const contactError = document.getElementById('flow-contact-error');
+const noteInput = document.getElementById('flow-note');
+const flowStatus = document.getElementById('flow-status');
+let contactState = { intent: null, contact: '', note: '', outcome: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(CONTACT_STORAGE_KEY));
+  if (saved && contactIntents[saved.intent]) {
+    contactState = {
+      intent: saved.intent,
+      contact: typeof saved.contact === 'string' ? saved.contact.slice(0, 320) : '',
+      note: typeof saved.note === 'string' ? saved.note.slice(0, 180) : '',
+      outcome: ['sent', 'draft'].includes(saved.outcome) ? saved.outcome : null
+    };
+  }
+} catch {}
+let activeStep = contactState.outcome ? 4 : contactState.contact ? 3 : contactState.intent ? 2 : 1;
+let sending = false;
+
+function saveContactState() {
+  try { localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(contactState)); } catch {}
+}
+
+function validReply(value) {
+  const reply = value.trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reply)) return reply;
+  const urlText = /^(www\.)?linkedin\.com\//i.test(reply) ? `https://${reply}` : reply;
+  try {
+    const url = new URL(urlText);
+    if (url.protocol === 'https:' && ['linkedin.com', 'www.linkedin.com'].includes(url.hostname.toLowerCase()) && /^\/(in|company)\/[^/]+/i.test(url.pathname)) return url.href;
+  } catch {}
+  return null;
+}
+
+function emailDraftUrl() {
+  const intent = contactIntents[contactState.intent];
+  const subject = `Portfolio contact: ${intent.label}`;
+  const body = ['Hello Daniel,', '', `I'm reaching out about: ${intent.label}`, `Reply to me at: ${contactState.contact}`, ...(contactState.note ? [`Note: ${contactState.note}`] : []), '', 'Thanks,'].join('\n');
+  return `mailto:basilandj@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function renderContact() {
+  const step = contactState.outcome ? 4 : activeStep;
+  flowPanels.forEach((panel, index) => { panel.hidden = step !== index + 1; });
+  completePanel.hidden = step !== 4;
+  document.getElementById('flow-reset').hidden = !contactState.intent;
+  document.querySelector('.flow-kicker').textContent = `CONTACT / 0${Math.min(step, 3)}`;
+  document.getElementById('flow-progress-label').textContent = step === 4 ? 'Complete' : `Step ${step} of 3`;
+  document.querySelectorAll('.flow-dots i').forEach((dot, index) => {
+    dot.classList.toggle('is-current', step === index + 1);
+    dot.classList.toggle('is-done', step > index + 1);
+  });
+
+  const confirmations = document.getElementById('flow-confirmations');
+  confirmations.replaceChildren();
+  if (contactState.intent) {
+    const intentBadge = document.createElement('span');
+    intentBadge.className = 'flow-badge';
+    intentBadge.textContent = contactIntents[contactState.intent].badge;
+    confirmations.append(intentBadge);
+  }
+  if (contactState.contact) {
+    const replyBadge = document.createElement('span');
+    replyBadge.className = 'flow-badge';
+    replyBadge.textContent = `✓ ${contactState.contact}`;
+    confirmations.append(replyBadge);
+  }
+  confirmations.hidden = !confirmations.childElementCount;
+  if (contactState.intent) {
+    const intent = contactIntents[contactState.intent];
+    const context = document.getElementById('flow-context');
+    context.textContent = intent.context;
+    context.hidden = !intent.context;
+    document.getElementById('flow-contact-label').textContent = intent.question;
+  }
+  contactInput.value = contactState.contact;
+  noteInput.value = contactState.note;
+  if (step === 4) {
+    const drafted = contactState.outcome === 'draft';
+    document.getElementById('flow-complete-title').textContent = drafted ? 'Email draft ready' : '✓ Sent — Response on the way';
+    document.getElementById('flow-complete-copy').textContent = drafted ? 'Finish sending the draft in your email app. If it did not open, use the link below.' : 'Your message was accepted by the contact service. You can use the direct links below now.';
+    const draftLink = document.getElementById('flow-draft-link');
+    draftLink.hidden = !drafted;
+    if (drafted) draftLink.href = emailDraftUrl();
+  }
+  contactFlow.hidden = false;
+}
+
+function showContactStep(step, focusTarget) {
+  activeStep = step;
+  renderContact();
+  focusTarget?.focus();
+}
+
+document.querySelectorAll('[data-intent]').forEach(button => {
+  button.addEventListener('click', () => {
+    if (contactState.intent !== button.dataset.intent) {
+      contactState.contact = '';
+      contactState.note = '';
+      contactState.outcome = null;
+    }
+    contactState.intent = button.dataset.intent;
+    saveContactState();
+    showContactStep(2, contactInput);
+  });
+});
+
+document.getElementById('flow-back-2').addEventListener('click', () => showContactStep(1, document.querySelector('[data-intent]')));
+document.getElementById('flow-back-3').addEventListener('click', () => showContactStep(2, contactInput));
+document.getElementById('flow-reset').addEventListener('click', () => {
+  contactState = { intent: null, contact: '', note: '', outcome: null };
+  try { localStorage.removeItem(CONTACT_STORAGE_KEY); } catch {}
+  contactError.hidden = true;
+  contactInput.removeAttribute('aria-invalid');
+  flowStatus.hidden = true;
+  showContactStep(1, document.querySelector('[data-intent]'));
+});
+
+document.getElementById('flow-step-2').addEventListener('submit', event => {
+  event.preventDefault();
+  const reply = validReply(contactInput.value);
+  if (!reply) {
+    contactError.textContent = 'Enter a valid email address or LinkedIn profile URL.';
+    contactError.hidden = false;
+    contactInput.setAttribute('aria-invalid', 'true');
+    contactInput.focus();
+    return;
+  }
+  contactError.hidden = true;
+  contactInput.removeAttribute('aria-invalid');
+  contactState.contact = reply;
+  saveContactState();
+  showContactStep(3, noteInput);
+});
+contactInput.addEventListener('input', () => {
+  contactError.hidden = true;
+  contactInput.removeAttribute('aria-invalid');
+});
+
+noteInput.addEventListener('input', () => {
+  contactState.note = noteInput.value;
+  saveContactState();
+});
+
+document.getElementById('flow-step-3').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (sending) return;
+  contactState.note = noteInput.value.trim();
+  saveContactState();
+  const endpointReady = /^https:\/\//i.test(FORM_ENDPOINT) && (!FORM_ENDPOINT.includes('web3forms.com') || FORM_ACCESS_KEY);
+  if (endpointReady) {
+    sending = true;
+    const sendButton = document.getElementById('flow-send');
+    sendButton.disabled = true;
+    flowStatus.textContent = 'Sending your message…';
+    flowStatus.hidden = false;
+    const payload = new FormData();
+    payload.append('subject', `Portfolio contact: ${contactIntents[contactState.intent].label}`);
+    payload.append('intent', contactIntents[contactState.intent].label);
+    payload.append('contact', contactState.contact);
+    payload.append('message', contactState.note || 'No additional note.');
+    if (contactState.contact.includes('@')) payload.append('email', contactState.contact);
+    if (FORM_ACCESS_KEY) payload.append('access_key', FORM_ACCESS_KEY);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(FORM_ENDPOINT, { method: 'POST', body: payload, headers: { Accept: 'application/json' }, signal: controller.signal });
+      if (!response.ok) throw new Error('Submission failed');
+      if (response.headers.get('content-type')?.includes('application/json')) {
+        const result = await response.json();
+        if (result.success === false) throw new Error('Submission rejected');
+      }
+      contactState.outcome = 'sent';
+      saveContactState();
+      showContactStep(4, document.getElementById('flow-complete-title'));
+      return;
+    } catch {
+      flowStatus.textContent = 'The form could not send. Opening an email draft instead.';
+    } finally {
+      window.clearTimeout(timeout);
+      sending = false;
+      sendButton.disabled = false;
+    }
+  }
+  contactState.outcome = 'draft';
+  saveContactState();
+  showContactStep(4, document.getElementById('flow-complete-title'));
+  window.location.href = emailDraftUrl();
+});
+
+renderContact();
 
 document.getElementById('year').textContent = new Date().getFullYear();
