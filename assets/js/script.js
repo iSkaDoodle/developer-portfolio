@@ -21,6 +21,17 @@ const projects = {
     ],
     links: [{ label: 'GitHub profile ↗', href: 'https://github.com/iSkaDoodle' }]
   },
+  sonlight: {
+    kicker: 'Main Developer / Rental web prototype',
+    title: 'SONLIGHT',
+    sections: [
+      ['Problem & Context', 'SONLIGHT is a light-and-sound rental prototype for people planning events. It brings shop browsing, equipment selection, and booking details into a connected set of pages. I was the Main Developer and built most of the codebase and core features.'],
+      ['System Architecture & Stack', 'The site uses static HTML pages, CSS, and vanilla JavaScript. Shop data, the selected shop, account details, and booking details are handled in the browser with localStorage. There is no server-side booking system in the published source.'],
+      ['Key Engineering Challenges', 'The shop page filters listings by rating and indoor or outdoor equipment. Selecting a shop stores its details for the shop and booking pages; the booking form then prepares a client-side confirmation and receipt.'],
+      ['Outcome & Links', 'A published, multi-page coursework prototype that demonstrates client-side navigation and state passed between pages. Explore the live site and inspect the source code below.']
+    ],
+    links: [{ label: 'Live Site ↗', href: 'https://iskadoodle.github.io/SONLIGHT/' }, { label: 'GitHub Repo ↗', href: 'https://github.com/iSkaDoodle/SONLIGHT' }]
+  },
   projectp: {
     kicker: '03 / Interactive motion portfolio',
     title: 'Project P',
